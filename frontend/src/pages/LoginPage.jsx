@@ -9,7 +9,7 @@ import Notice from "../components/Notice.jsx";
 import { COLLEGE_LOGO, COLLEGE_NAME, SYSTEM_NAME } from "../branding.js";
 
 const SYSTEM_VERSION = "1.0.0";
-const WAREHOUSE_BACKGROUND = new URL(`${import.meta.env.BASE_URL}branding/warehouse-login-background.png`, document.baseURI).href;
+const WAREHOUSE_BACKGROUND = new URL(`${import.meta.env.BASE_URL}branding/warehouse-login-background.png?v=20261201`, document.baseURI).href;
 
 const workflows = [
   { icon: ArrowDownToLine, title: "รับเข้า", description: "บันทึกการรับวัสดุจากผู้จำหน่าย" },
