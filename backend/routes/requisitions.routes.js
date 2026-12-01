@@ -24,7 +24,6 @@ const requestItemsSchema = z.array(z.object({
 
 const includeRequisition = {
   requester: { select: { id: true, name: true, email: true } },
-
   decidedBy: { select: { id: true, name: true } },
   items: { include: { product: { include: { category: true, catalogUnit: true } }, movement: true } }
 };
@@ -64,22 +63,16 @@ requisitionsRouter.get("/", asyncHandler(async (req, res) => {
 
 requisitionsRouter.post("/", authorize("USER"), asyncHandler(async (req, res) => {
   const body = z.object({
-
     purpose: z.string().trim().min(1).max(500),
     items: requestItemsSchema
   }).parse(req.body);
 
   const result = await prisma.$transaction(async (tx) => {
-    const requester = await tx.user.findUnique({ where: { id: req.user.id }, select: { departmentId: true } });
-    if (!requester?.departmentId || requester.departmentId !== body.departmentId) {
-      throw Object.assign(new Error("คำขอเบิกต้องใช้แผนกที่กำหนดให้บัญชีของคุณ"), { status: 403 });
-    }
     const requestNumber = `REQ-${Date.now()}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
     const requisition = await tx.requisition.create({
       data: {
         requestNumber,
         requesterId: req.user.id,
-
         purpose: body.purpose,
         items: { create: body.items }
       },
@@ -193,7 +186,6 @@ requisitionsRouter.post("/:id/fulfill", warehouseStaff, asyncHandler(async (req,
           productId: item.productId,
           quantity: item.quantity,
           movementDate: new Date(),
-
           requesterName: requisition.requester.name,
           purpose: requisition.purpose,
           documentNumber: requisition.requestNumber,
